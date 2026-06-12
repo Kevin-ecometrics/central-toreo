@@ -1,0 +1,90 @@
+---
+import { Image } from "astro:assets";
+import ImageContact from "@public/assets/Header.webp";
+import ImagenesContacto from "@components/ImagesContacto";
+import { IoLogoWhatsapp } from "react-icons/io";
+import { HiMail } from "react-icons/hi";
+---
+
+<h1 class="text-4xl font-bold text-start md:px-10 px-4 mt-10">
+  Información de Contacto
+</h1>
+
+<div
+  id="contacto"
+  class="flex flex-col lg:flex-row gap-8 md:py-8 mb-4 px-4 md:px-10 scroll-mt-36"
+>
+  <!-- Columna Izquierda: Carrusel de imágenes - 50% -->
+  <div class="w-full lg:w-1/2">
+    <!-- Título sección imágenes -->
+    <div>
+      <p class="mt-2 text-base md:text-lg">
+        Explora nuestra <span class="text-yellow-600 font-bold"
+          >galería de imágenes</span
+        >
+        y descubre cada espacio de nuestro edificio.
+      </p>
+    </div>
+
+    <!-- Carrusel de imágenes -->
+    <div class="rounded-lg shadow-md overflow-hidden h-full">
+      <ImagenesContacto client:only="react" />
+    </div>
+  </div>
+
+  <!-- Columna Derecha: Card de contacto - 50% -->
+  <div class="w-full lg:w-3/12 mx-auto md:mt-28">
+    <div
+      class="bg-white text-black h-auto rounded-xl shadow-xl p-6 space-y-6 hover:shadow-2xl transition-shadow duration-300 flex flex-col"
+    >
+      <!-- Título -->
+      <h2
+        class="text-2xl md:text-3xl font-extrabold text-center border-b-2 border-gray-200 pb-4"
+      >
+        Contáctanos
+      </h2>
+
+      <!-- Logo -->
+      <div class="flex justify-center">
+        <img
+          src="/assets/Logo-Horizontal.webp"
+          alt="Logo Central Toreo"
+          class="h-52 w-auto object-contain"
+        />
+      </div>
+
+      <!-- Descripción -->
+      <p class="text-center text-gray-700 text-base leading-relaxed flex-grow">
+        Si tienes alguna pregunta o necesitas más información, no dudes en
+        contactarnos a través de WhatsApp o correo electrónico.
+      </p>
+
+      <!-- Botones -->
+      <div class="flex flex-col gap-4 w-full">
+        <!-- WhatsApp -->
+        <!-- <a
+          href="https://wa.me/526634510037"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Enviar WhatsApp"
+          class="flex items-center justify-center bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-full shadow-md hover:scale-105 transform transition-all duration-300"
+        >
+          <IoLogoWhatsapp className="w-6 h-6 mr-2" />
+          Enviar WhatsApp
+        </a> -->
+
+        <!-- Correo -->
+        <a
+          href="mailto:administracion@centraltoreo.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Enviar Correo"
+          class="flex items-center justify-center bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-6 rounded-full shadow-md hover:scale-105 transform transition-all duration-300"
+        >
+          <HiMail className="w-6 h-6 mr-2" />
+          Enviar Correo
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

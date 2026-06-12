@@ -1,0 +1,46 @@
+<div
+  id="hero"
+  class="relative scroll-mt-20 flex justify-center items-center bg-black"
+>
+  <!-- Video -->
+  <video
+    id="heroVideo"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    class="transition-transform duration-500 object-contain w-[90vw] md:w-full md:h-full h-[40dvh]"
+  >
+    <source src="/assets/DIRECTORIO_CENTRAL_TOREO.webm" type="video/webm" />
+    Tu navegador no soporta video en HTML5.
+  </video>
+
+  <!-- Botón fullscreen -->
+  <button
+    id="fullscreenBtn"
+    type="button"
+    class="absolute bottom-4 right-4 z-20
+           bg-black/50 text-white px-3 py-2 rounded-lg
+           hover:bg-black/70 transition"
+  >
+    ⛶
+  </button>
+
+  <script>
+    const video = document.getElementById("heroVideo");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const rotateBtn = document.getElementById("rotateBtn");
+
+    // Fullscreen
+    fullscreenBtn.addEventListener("click", async () => {
+      if (!document.fullscreenElement) {
+        await video.requestFullscreen();
+        video.style.objectFit = "contain"; // mantener todo visible
+      } else {
+        await document.exitFullscreen();
+        video.style.objectFit = "contain";
+      }
+    });
+  </script>
+</div>

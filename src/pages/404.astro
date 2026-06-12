@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+import Logo from "@public/assets/Logo-Horizontal.webp";
+---
+
+<div class="bg-gray-100 h-screen flex flex-col justify-center items-center">
+  <div class="text-center flex flex-col justify-center items-center">
+    <Image src={Logo} alt="Logo de la empresa" class="h-32 w-auto mb-8" />
+    <h1 class="text-6xl font-bold text-gray-800 mb-4">404</h1>
+    <h2 class="text-2xl font-semibold text-gray-600 mb-8">
+      Pagina no encontrada
+    </h2>
+    <p class="text-gray-500 mb-8">
+      Lo sentimos, pero la pagina que estas buscando no existe o ha sido movida.
+    </p>
+    <a href="/">
+      <button
+        class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded transition duration-300"
+      >
+        Regresar al inicio
+      </button>
+    </a>
+  </div>
+</div>
