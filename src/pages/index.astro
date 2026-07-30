@@ -2,6 +2,7 @@
 import Layout from "@layouts/Layout.astro";
 import Hero from "@components/Hero.astro";
 import About from "@components/About";
+import ComoLlegar from "@components/ComoLlegar.astro";
 import Ubicacion from "@components/Ubicacion";
 import Contacto from "@components/Contacto.astro";
 ---
@@ -9,6 +10,7 @@ import Contacto from "@components/Contacto.astro";
 <Layout title="Central Toreo | Torre en el toreo de oficinas comerciales">
   <Hero />
   <About client:only="react" />
+  <ComoLlegar />
   <Ubicacion client:load />
   <Contacto />
 </Layout>

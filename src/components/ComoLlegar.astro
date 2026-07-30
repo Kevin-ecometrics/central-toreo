@@ -1,0 +1,78 @@
+---
+import { Image } from "astro:assets";
+import PosterImage from "@public/assets/frame-como-llegar.png";
+---
+
+<section class="p-4 md:p-8 scroll-mt-20" id="como-llegar">
+  <div class="text-start mb-8">
+    <h2 class="text-4xl font-bold text-white mb-4">¿Cómo Llegar?</h2>
+    <p class="text-base md:text-lg text-gray-200 max-w-2xl">
+      Central Toreo se ubica sobre el <span class="text-yellow-600 font-bold">Blvd. Agua Caliente</span>,
+      una de las vialidades más transitadas de Tijuana. Sigue estas indicaciones
+      en video para llegar sin contratiempos.
+    </p>
+  </div>
+
+  <div
+    id="comoLlegarWrapper"
+    class="relative rounded-2xl shadow-lg overflow-hidden border border-gray-800 bg-black max-w-4xl mr-auto transition-all duration-500 ease-in-out"
+  >
+    <video
+      id="comoLlegarVideo"
+      class="w-full aspect-video md:aspect-[20/9] object-cover"
+      preload="metadata"
+      playsinline
+    >
+      <source src="/assets/COMO_LLEGAR_CENTRAL_TOREO.webm" type="video/webm" />
+      Tu navegador no soporta video en HTML5.
+    </video>
+
+    <!-- Poster + botón de play -->
+    <button
+      id="comoLlegarPlayBtn"
+      type="button"
+      aria-label="Reproducir video de cómo llegar"
+      class="absolute inset-0 flex items-center justify-center group"
+    >
+      <Image
+        src={PosterImage}
+        alt="Cómo llegar a Central Toreo"
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+      <span class="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition"></span>
+      <span
+        class="relative z-10 flex items-center justify-center w-20 h-20 rounded-full bg-yellow-500 group-hover:bg-yellow-600 shadow-xl transition transform group-hover:scale-110"
+      >
+        <svg
+          class="w-8 h-8 text-black ml-1"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path d="M8 5v14l11-7z"></path>
+        </svg>
+      </span>
+    </button>
+  </div>
+</section>
+
+<script>
+  const video = document.getElementById("comoLlegarVideo") as HTMLVideoElement;
+  const playBtn = document.getElementById("comoLlegarPlayBtn");
+  const wrapper = document.getElementById("comoLlegarWrapper");
+
+  playBtn?.addEventListener("click", () => {
+    video.controls = true;
+    video.play();
+    playBtn.style.display = "none";
+  });
+
+  video?.addEventListener("play", () => {
+    wrapper?.classList.remove("max-w-4xl");
+    wrapper?.classList.add("max-w-full");
+  });
+
+  video?.addEventListener("pause", () => {
+    wrapper?.classList.remove("max-w-full");
+    wrapper?.classList.add("max-w-4xl");
+  });
+</script>
